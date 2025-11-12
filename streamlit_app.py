@@ -28,14 +28,15 @@ if select_sweatsuit:
 result_df = session.sql(my_show_color_or_style).collect()
 st.write(result_df[0]['COLOR_OR_STYLE'])
 
-
-if image_url_df:
-    # Get the image URL for the selected sweatsuit
-    image_url_df = session.sql(f"""
+image_url_df = session.sql(f"""
         SELECT file_url 
         FROM zenas_athleisure_db.products.catalog_for_website
         WHERE color_or_style = '{select_sweatsuit}';
     """).collect()
+
+if image_url_df:
+    # Get the image URL for the selected sweatsuit
+    
     image_url = image_url_df[0]['FILE_URL']
     caption_df = session.sql(f"""
         SELECT CONCAT('Our warm, comfortable ', color_or_style, ' sweatsuit!') AS description
