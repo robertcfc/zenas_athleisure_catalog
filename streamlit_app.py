@@ -6,8 +6,9 @@ from snowflake.snowpark.context import get_active_session
 # Write directly to the app
 st.title(f"Zena's Amazing Athleisure Catalog")
 
-# Get the current credentials
-session = get_active_session()
+# Need this code for this to work in Streamlit
+cnx = st.connection("snowflake", type="snowflake")
+session=cnx.session()
 
 my_dataframe = session.table("zenas_athleisure_db.products.catalog_for_website").select(col('COLOR_OR_STYLE'))
 sweatsuit_list = [row.COLOR_OR_STYLE for row in my_dataframe.collect()]
